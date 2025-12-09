@@ -1,62 +1,120 @@
-# ImitationReplay
+# ImitationReplay  
+**Play. Record. Imitate.**  
+A focused toolkit for capturing human demonstrations in Gym/Gymnasium environments and exporting research-ready trajectory datasets.
 
-**Play. Record. Imitate.**
+<p align="center">
+  <img width="80%" src="https://github.com/user-attachments/assets/a15d3fb2-3202-42cb-9b46-4f3a3a1f5fb7" alt="ImitationReplay demo"/>
+</p>
 
-ImitationReplay is a simple, cross‑platform tool that lets humans play reinforcement‑learning environments (OpenAI Gym / Gymnasium), record their demonstrations, and export standardized trajectory datasets ready for imitation learning (behavior cloning, GAIL, etc.).
+<p align="center">
+  <a href="#"><img alt="status" src="https://img.shields.io/badge/status-alpha-orange?style=for-the-badge"></a>
+  <a href="#"><img alt="python" src="https://img.shields.io/badge/python-3.9%2B-blue?style=for-the-badge"></a>
+  <a href="#"><img alt="license" src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge"></a>
+</p>
 
-## Features
+---
 
-- **Universal Recorder:** Works with any Gymnasium environment.
-- **Simple Controls:** Map keyboard inputs to environment actions easily.
-- **Standard Exports:** Save datasets as `.npz` files compatible with standard ML pipelines.
-- **Developer Ready:** Python API for programmatic recording and data loading.
+## Overview
 
-## Quick Start
+ImitationReplay provides a minimal, dependable interface for collecting human demonstrations in reinforcement-learning environments. Designed for reproducible research and rapid iteration, it produces compact, standardized trajectory files ready for use in behavior cloning, adversarial imitation, and offline RL experiments.
 
-### Installation
+Principles:  
+- minimal surface area  
+- reproducible, timestamped exports  
+- predictable structure & metadata  
 
-```bash
-pip install -e .
-```
+---
 
-### Record a Session
+## Highlights
 
-Run the CLI to start recording a CartPole session:
+- Universal recorder for Gymnasium environments (discrete and continuous)  
+- Configurable keymaps and sampling rates  
+- Exports compact `.npz` trajectories with observations, actions, rewards, dones, and metadata  
+- Lightweight Python API for programmatic control and dataset loading  
+- Cross-platform with no heavy dependencies  
 
-```bash
-imreplay record --env CartPole-v1
-```
+---
 
-- Use **Arrow Keys** to move.
-- Press **R** to toggle recording.
-- Press **ESC** to exit and save.
+## Installation
 
-### Load Data for Training
+Install in editable mode: `pip install -e .`  
+(When published: `pip install imitationreplay`. COMING SOON)
 
-```python
-from imitationreplay import load_dataset
+---
 
-# Load the recorded dataset
-obs, acts, rews, dones = load_dataset('demos/CartPole-v1_2025-12-09')
+## Recording a Session (CLI)
 
-print(f"Loaded {len(obs)} steps of data.")
-# Now use in your PyTorch/TensorFlow training loop
-```
+Start recording:  
+`imreplay record --env CartPole-v1`
 
-## Project Structure
+Controls:  
+- Arrow keys — interact with the environment  
+- R — toggle recording  
+- ESC — exit and save  
 
-- `src/imitationreplay`: Core package source code.
-- `notebooks/`: Example notebooks for training agents using recorded data.
-- `tests/`: Unit and integration tests.
-- `example.py`: Quick start script to record CartPole demos.
-- `showcase.py`: Script to train a BC agent on your demos and watch it play.
+Saved recordings appear under `demos/` with timestamped filenames and metadata.
 
-## Roadmap
+---
 
-- [ ] **MVP:** Basic CLI recorder for CartPole, .npz export.
-- [ ] **v0.2:** Frame recording, custom keymaps, sampling rate control.
-- [ ] **v0.3:** GUI overlay, gamepad support, cloud export.
+## Loading Data in Python
+
+Example usage conceptually:  
+`from imitationreplay import load_dataset`  
+`obs, acts, rews, dones, meta = load_dataset("demos/CartPole-v1_YYYY-MM-DD_HHMMSS")`  
+`print("steps:", len(obs))`
+
+Use directly in behavior cloning or imitation-learning pipelines.
+
+---
+
+## Project Layout
+
+src/imitationreplay/ — library code  
+notebooks/ — reproducible examples and training notebooks  
+tests/ — unit and integration tests  
+example.py — minimal demonstration recorder  
+showcase.py — example behavior-cloning trainer  
+
+---
+
+## File Format
+
+Exports consist of:  
+- observations (float array)  
+- actions (int or float)  
+- rewards (float array)  
+- dones (bool array)  
+- meta.json (env id, seed, timestamp, keymap, fps, etc.)
+
+Naming convention:  
+ENVNAME_YYYY-MM-DD_HHMMSS.npz + accompanying .meta.json
+
+---
+
+## API Surface
+
+- `imreplay.record(...)` — programmatic demo recorder  
+- `imreplay.load_dataset(path)` — loads trajectory arrays + metadata  
+- CLI commands: `record`, `list`, `inspect`  
+
+---
+
+
+## Citation
+
+If this tool supports your work, cite:  
+ImitationReplay — A human demonstration recorder for Gymnasium environments. GitHub: github.com/<org>/ImitationReplay
+
+---
+
+## Contribution
+
+PRs welcome. Guidelines:  
+- small, focused PRs  
+- maintain backward compatibility in export format  
+
+---
 
 ## License
 
-MIT
+MIT — permissive and research-friendly.
