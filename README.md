@@ -1,4 +1,7 @@
-# ImitationReplay  
+<img width="1700" height="460" alt="github-header-banner (1)" src="https://github.com/user-attachments/assets/6a607fb9-e859-4d76-a832-71631661c9d7" />
+
+---
+
 **Play. Record. Imitate.**  
 A focused toolkit for capturing human demonstrations in Gym/Gymnasium environments and exporting research-ready trajectory datasets.
 
